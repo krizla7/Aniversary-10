@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #070507;
+    --bg-deep: #0e090c;
+    --bg-glass: rgba(20, 11, 15, 0.62);
+    --burgundy-dark: #3d0b19;
+    --burgundy: #6e142a;
+    --rose-red: #b92d4d;
+    --rose-soft: #e07a90;
+    --gold: #dfc08a;
+    --gold-light: #f4dfc0;
+    --text-primary: #f9f3f0;
+    --text-secondary: #d5c6c3;
+    --text-muted: #9e8a89;
+    --border-glass: rgba(223, 192, 138, 0.16);
+    --border-rose: rgba(224, 122, 144, 0.28);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #070507;
+    color: #f9f3f0;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background:
+      radial-gradient(circle at 15% 12%, rgba(110, 20, 42, 0.24) 0%, transparent 45%),
+      radial-gradient(circle at 85% 32%, rgba(185, 45, 77, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 50% 82%, rgba(223, 192, 138, 0.08) 0%, transparent 52%),
+      #070507;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070507;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6e142a, #dfc08a);
+    border-radius: 99px;
+  }
+}
+
+.font-cursive {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.glass-surface {
+  background: rgba(20, 11, 15, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(223, 192, 138, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(110, 20, 42, 0.16);
+}
+
+.gold-divider {
+  width: 76px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #dfc08a, transparent);
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.15);
+  }
+  45% {
+    transform: scale(0.98);
+  }
+  65% {
+    transform: scale(1.1);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.7s ease-in-out infinite;
+}
+
+@keyframes equalizerBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: equalizerBar 0.75s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.eq-bar-2 {
+  animation: equalizerBar 0.55s ease-in-out 0.18s infinite;
+  transform-origin: bottom;
+}
+.eq-bar-3 {
+  animation: equalizerBar 0.85s ease-in-out 0.08s infinite;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-heartbeat,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none;
+  }
+}
